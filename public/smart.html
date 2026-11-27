@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Verge | Умный подбор размера</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <main class="page-container flex-grow">
+
+        <div class="page-heading">
+
+            <p class="page-eyebrow">
+                VERGE / FIT GUIDE
+            </p>
+
+            <h1 class="page-title">
+                Умный подбор размера
+            </h1>
+
+            <p class="page-description">
+                Укажи тип вещи и подходящую мерку.
+                Система предложит ориентировочный размер.
+            </p>
+
+        </div>
+
+        <div class="smart-layout">
+
+            <form id="smart-form" class="smart-form">
+
+                <label for="smart-category" class="field-label">
+                    Что подбираем?
+                </label>
+
+                <select id="smart-category" class="form-control">
+
+                    <option value="upper">
+                        Верхняя одежда / футболка
+                    </option>
+
+                    <option value="bottom">
+                        Брюки / джинсы
+                    </option>
+
+                    <option value="shoes">
+                        Обувь
+                    </option>
+
+                </select>
+
+                <label for="smart-height" class="field-label">
+                    Рост (см), необязательно
+                </label>
+
+                <input type="number"
+                       id="smart-height"
+                       class="form-control"
+                       min="100"
+                       max="230"
+                       placeholder="Например, 175">
+
+                <p class="form-hint">
+                    Рост — дополнительный ориентир для длины рукава или брюк.
+                </p>
+
+                <label for="smart-measurement"
+                       id="measurement-label"
+                       class="field-label">
+
+                    Обхват груди (см)
+
+                </label>
+
+                <input type="number"
+                       id="smart-measurement"
+                       class="form-control"
+                       min="50"
+                       max="160"
+                       step="0.1"
+                       placeholder="Например, 96"
+                       required>
+
+                <p id="measurement-hint" class="form-hint">
+                    Измерьте обхват груди сантиметровой лентой.
+                </p>
+
+                <label for="smart-fit" class="field-label">
+                    Предпочитаемая посадка
+                </label>
+
+                <select id="smart-fit" class="form-control">
+
+                    <option value="regular">
+                        Обычная
+                    </option>
+
+                    <option value="loose">
+                        Более свободная
+                    </option>
+
+                </select>
+
+                <button type="submit"
+                        class="primary-btn primary-btn--wide">
+
+                    Подобрать размер
+
+                </button>
+
+            </form>
+
+            <aside class="smart-aside">
+
+                <h2>Как работает подбор?</h2>
+
+                <p>
+                    Для разных вещей используются разные мерки:
+                </p>
+
+                <ul>
+                    <li>для верха — обхват груди;</li>
+                    <li>для брюк — обхват талии;</li>
+                    <li>для обуви — длина стопы.</li>
+                </ul>
+
+                <p>
+                    Вес не требуется: он не показывает точные
+                    размеры конкретной вещи. Перед покупкой
+                    сверяй результат с таблицей размеров выбранной модели.
+                </p>
+
+            </aside>
+
+        </div>
+
+        <section id="smart-result"
+                 class="result-panel hidden"
+                 aria-live="polite">
+        </section>
+
+    </main>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/smart.js"></script>
+
+</body>
+</html>
+

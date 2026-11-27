@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Verge | Корзина</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <main class="page-container flex-grow">
+
+        <div class="page-heading">
+
+            <p class="page-eyebrow">
+                VERGE / YOUR SELECTION
+            </p>
+
+            <h1 class="page-title">
+                Ваша корзина
+            </h1>
+
+            <p class="page-description">
+                Проверь выбранные вещи и размеры
+                перед оформлением заказа.
+            </p>
+
+        </div>
+
+        <div id="cart-container" class="cart-list"></div>
+
+        <div id="cart-actions" class="lookbook-summary hidden">
+
+            <div>
+
+                <span>Общая сумма</span>
+
+                <strong id="cart-total">
+                    0 ₽
+                </strong>
+
+            </div>
+
+            <a href="checkout.html" class="primary-btn">
+                Оформить заказ
+            </a>
+
+        </div>
+
+    </main>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/cart.js"></script>
+
+</body>
+</html>
