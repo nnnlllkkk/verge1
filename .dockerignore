@@ -1,11 +1,21 @@
-<<<<<<< HEAD
+# Git and local editor files
 .git/
 .gitignore
-*.md
+.github/
+.vscode/
+.idea/
 .DS_Store
-=======
-.git/
-.gitignore
-*.md
-.DS_Store
->>>>>>> 960c1f20f140383cdcaf56119a5d336985115bbc
+Thumbs.db
+
+# Local dependencies and secrets
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+
+# Host-side TLS files are mounted into nginx, not copied into backend image
+deploy/

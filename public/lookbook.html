@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Verge | Lookbook</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <main class="page-container flex-grow">
+
+        <div class="page-heading">
+
+            <p class="page-eyebrow">
+                VERGE / YOUR STYLE
+            </p>
+
+            <h1 class="page-title">
+                Конструктор Lookbook
+            </h1>
+
+            <p class="page-description">
+                Собери комплект из случайно подобранных вещей.
+                Рассмотри каждую вещь на фото и выбери для неё отдельный размер.
+            </p>
+
+        </div>
+
+        <div class="lookbook-toolbar">
+
+            <p class="text-gray-400 text-sm">
+                Новый образ — новая комбинация вещей.
+            </p>
+
+            <button type="button"
+                    id="generate-look"
+                    class="secondary-btn">
+
+                ↻ Собрать другой образ
+
+            </button>
+
+        </div>
+
+        <div id="look-items" class="lookbook-grid"></div>
+
+        <section class="lookbook-summary">
+
+            <div>
+
+                <span>Стоимость всего образа</span>
+
+                <strong id="look-total">
+                    0 ₽
+                </strong>
+
+            </div>
+
+            <button type="button"
+                    id="buy-look"
+                    class="primary-btn">
+
+                Добавить весь образ в корзину
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/lookbook.js"></script>
+
+</body>
+</html>
