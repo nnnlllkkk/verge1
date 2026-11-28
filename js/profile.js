@@ -27,6 +27,188 @@ function escapeProfileText(value) {
 
 }
 
+function getActiveOrder(user) {
+
+    let orders = [];
+
+    try {
+
+        orders = JSON.parse(
+            localStorage.getItem("verge_orders") || "[]"
+        );
+
+        if (!Array.isArray(orders)) {
+            orders = [];
+        }
+
+    } catch (error) {
+        orders = [];
+    }
+
+    const userOrders = orders.filter(function (order) {
+
+        return order.email &&
+            order.email.toLowerCase() === user.email.toLowerCase() &&
+            order.status !== "Завершён" &&
+            order.status !== "Возвращён";
+
+    });
+
+    userOrders.sort(function (a, b) {
+
+        return new Date(b.createdAt) - new Date(a.createdAt);
+
+    });
+
+    if (userOrders.length > 0) {
+        return userOrders[0];
+    }
+
+    return null;
+
+}
+
+function renderActiveOrder(user) {
+
+    const order = getActiveOrder(user);
+
+    if (!order) {
+
+        return `
+
+            <section class="profile-info-card profile-order-card">
+
+                <p class="page-eyebrow">
+                    МОИ ЗАКАЗЫ
+                </p>
+
+                <h3>Активный заказ</h3>
+
+                <p>
+                    У тебя пока нет активных заказов.
+                </p>
+
+                <a href="catalog.html" class="profile-action-link">
+                    Перейти в каталог →
+                </a>
+
+            </section>
+
+        `;
+
+    }
+
+    let itemsHTML = "";
+
+    if (Array.isArray(order.items)) {
+
+        order.items.forEach(function (item) {
+
+            const quantity = Number(item.quantity) || 1;
+            const price = Number(item.price) || 0;
+
+            itemsHTML += `
+
+                <div class="profile-detail">
+
+                    <span>
+                        ${escapeProfileText(item.name)}
+                        ${item.size ? " · Размер " + escapeProfileText(item.size) : ""}
+                        · ${quantity} шт.
+                    </span>
+
+                    <strong>
+                        ${formatPrice(price * quantity)}
+                    </strong>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+    return `
+
+        <section class="profile-info-card profile-order-card">
+
+            <p class="page-eyebrow">
+                МОИ ЗАКАЗЫ
+            </p>
+
+            <h3>Активный заказ</h3>
+
+            <div class="profile-detail">
+
+                <span>Номер заказа</span>
+
+                <strong>
+                    #${escapeProfileText(order.id)}
+                </strong>
+
+            </div>
+
+            <div class="profile-detail">
+
+                <span>Статус заказа</span>
+
+                <strong class="profile-green">
+                    ${escapeProfileText(order.status)}
+                </strong>
+
+            </div>
+
+            ${itemsHTML}
+
+            <div class="profile-detail">
+
+                <span>Адрес доставки</span>
+
+                <strong>
+                    ${escapeProfileText(order.address)}
+                </strong>
+
+            </div>
+
+            <div class="profile-detail">
+
+                <span>Телефон</span>
+
+                <strong>
+                    ${escapeProfileText(order.phone)}
+                </strong>
+
+            </div>
+
+            <div class="profile-detail">
+
+                <span>Дата оформления</span>
+
+                <strong>
+                    ${order.createdAt
+                        ? new Date(order.createdAt).toLocaleDateString("ru-RU")
+                        : "Не указана"}
+                </strong>
+
+            </div>
+
+            <div class="profile-detail">
+
+                <span>Итого</span>
+
+                <strong class="profile-green">
+                    ${formatPrice(order.total)}
+                </strong>
+
+            </div>
+
+        </section>
+
+    `;
+
+}
+
 function renderProfile() {
 
     const container = document.getElementById("profile-content");
@@ -213,6 +395,8 @@ function renderProfile() {
                 </section>
 
             </div>
+
+            ${renderActiveOrder(user)}
 
             <section class="profile-shortcuts">
 

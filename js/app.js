@@ -309,3 +309,91 @@ document.addEventListener("DOMContentLoaded", function () {
     initSiteHeader();
     updateCartBadge();
 });
+
+function initSiteFooter() {
+
+    if (document.querySelector(".site-footer")) {
+        return;
+    }
+
+    const footer = document.createElement("footer");
+
+    footer.className = "site-footer";
+
+    footer.innerHTML = `
+
+        <div class="footer-container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+                        VERGE<span>.</span>
+                    </a>
+
+                    <p>
+                        Современная одежда для тех,
+                        кто создаёт собственный стиль.
+                    </p>
+
+                    <span class="footer-slogan">
+                        YOUR STYLE. YOUR RULES.
+                    </span>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>МАГАЗИН</h3>
+
+                    <a href="catalog.html">Каталог</a>
+                    <a href="lookbook.html">Lookbook</a>
+                    <a href="smart.html">Подбор размера</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>ПОКУПАТЕЛЯМ</h3>
+
+                    <a href="cart.html">Корзина</a>
+                    <a href="profile.html">Личный кабинет</a>
+                    <a href="checkout.html">Оформление заказа</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h3>ИНФОРМАЦИЯ</h3>
+
+                    <a href="index.html">Главная</a>
+                    <a href="auth.html">Войти в аккаунт</a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>
+                    © ${new Date().getFullYear()} VERGE. Все права защищены.
+                </span>
+
+                <span class="footer-bottom-text">
+                    MADE FOR YOUR STYLE.
+                </span>
+
+            </div>
+
+        </div>
+
+    `;
+
+    document.body.appendChild(footer);
+
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    initSiteFooter();
+});
