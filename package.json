@@ -4,16 +4,20 @@
   "description": "Интернет-магазин Verge",
   "main": "server/index.js",
   "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i ./css/styles.tailwind -o ./public/css/styles.css --minify",
+    "prestart": "npm run build:css",
     "start": "node server/index.js",
-    "dev": "node --watch server/index.js"
+    "dev": "npm run build:css && node --watch server/index.js",
+    "dev:css": "tailwindcss -c tailwind.config.js -i ./css/styles.tailwind -o ./public/css/styles.css --watch"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
     "cors": "^2.8.6",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
-    "msnodesqlv8": "^5.6.0",
-    "mssql": "^10.0.2"
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }
-
-
